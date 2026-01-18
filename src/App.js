@@ -31,7 +31,6 @@ function App() {
               </Routes>
             </Container>
           </main>
-
           <Footer />
         </div>
       </UserProvider>

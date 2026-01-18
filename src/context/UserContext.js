@@ -1,19 +1,21 @@
-import React, { createContext } from "react";
+import { createContext } from "react";
 
 import useAuth from "../hooks/useAuth";
 
-const Context = createContext();
+const Context = createContext()
 
-function UserProvider({ children }) {
-  const { authenticated, loading, register, login, logout } = useAuth();
+function UserProvider({children}){
 
-  return (
-    <Context.Provider
-      value={{ loading, authenticated, register, login, logout }}
-    >
+  const {register} = useAuth()
+
+  return(
+    <Context.Provider value ={{register}}>
       {children}
+
     </Context.Provider>
-  );
+  )
+
 }
 
-export { Context, UserProvider };
+
+  export {Context, UserProvider}
