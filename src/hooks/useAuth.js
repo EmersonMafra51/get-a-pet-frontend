@@ -1,24 +1,38 @@
-import api from '../utils/api'
+import api from "../utils/api";
 
-import { useState, useEffect } from 'react'
-import {useHistory} from 'react-router-dom'
+import { useState, useEffect } from "react";
+import {Navigate, useNavigate} from "react-router-dom";
+import useFlashMessage from "./useFlashMessage";
 
-export default function useAuth(){
+export default function useAuth() {
+  const [authenticated, setAuthenticated] = useState(false);
+  const { setFlashMessage } = useFlashMessage();
+  const navigate = useNavigate();
 
-    async function register(user){
+  async function register(user) {
+    let msgText = "Cadastro realizado com sucesso!";
+    let msgType = "success";
 
-        try {
-            const data = await api.post('/users/register', user ).then((response) =>{
-                return response.data
-        })
-
-        } catch (error) {
-        console.log("STATUS:", error.response?.status)
-  console.log("DATA:", error.response?.data)
-  console.log("MESSAGE:", error.response?.data?.message)
-            
-        }
+    try {
+      const data = await api.post("/users/register", user).then((response) => {
+        return response.data;
+      });
+      await authUser(data);
+    } catch (error) {
+      msgText = error?.response?.data?.message;
+      msgType = "error";
     }
 
-    return {register}
+    setFlashMessage(msgText, msgType);
+  }
+
+  async function authUser(data) {
+    setAuthenticated(true);
+
+    localStorage.setItem("token", JSON.stringify(data.token));
+
+    navigate("/");
+  }
+
+  return { register };
 }
