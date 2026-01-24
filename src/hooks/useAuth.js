@@ -9,6 +9,15 @@ export default function useAuth() {
   const { setFlashMessage } = useFlashMessage();
   const navigate = useNavigate();
 
+  useEffect(() =>{
+    const token = localStorage.getItem('token')
+
+    if(token){
+      api.defaults.headers.Authorization = `Bearer ${JSON.parse(token)}`
+      setAuthenticated(true)
+    }
+  }, [])
+
   async function register(user) {
     let msgText = "Cadastro realizado com sucesso!";
     let msgType = "success";
@@ -17,6 +26,7 @@ export default function useAuth() {
       const data = await api.post("/users/register", user).then((response) => {
         return response.data;
       });
+      
       await authUser(data);
     } catch (error) {
       msgText = error?.response?.data?.message;
@@ -34,5 +44,19 @@ export default function useAuth() {
     navigate("/");
   }
 
-  return { register };
+  function logout(){
+    const msgText = 'Logout realizado com sucesso!'
+    const msgType = 'success'
+
+    setAuthenticated(false)
+    localStorage.removeItem('token')
+    api.defaults.headers.Authorization = undefined
+
+    navigate('/')
+
+    setFlashMessage(msgText, msgType)
+
+  }
+
+  return {authenticated, register, logout };
 }

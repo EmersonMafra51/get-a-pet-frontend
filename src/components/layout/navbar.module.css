@@ -36,3 +36,14 @@
     background-color: #16479d;
     color: #fff;
 }
+
+.logout {
+  cursor: pointer;
+  padding: 0.5rem 0.8rem;
+  color: #fff;
+}
+
+.logout:hover {
+  background-color: #16479d;
+  color: #fff;
+}
