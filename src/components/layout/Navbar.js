@@ -24,6 +24,7 @@ function Navbar() {
 
         {authenticated ? (
           <>
+           <li className={styles.buttonProfile}> <Link to = '/pet/mypets'>Meus Pets</Link> </li>
           <li className={styles.buttonProfile}> <Link to = '/user/profile'>Perfil</Link> </li>
         
           <li className= {styles.logout} onClick={logout}>Sair</li>
